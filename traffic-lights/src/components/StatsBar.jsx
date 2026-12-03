@@ -14,28 +14,40 @@ function StatsBar({
   isAutomatic,
 }) {
   return (
-    <div className="stats-bar">
-      <dl className="traffic-stats" aria-live="polite" aria-atomic="true">
+    <div className="w-full">
+      <dl
+        className="stats stats-vertical w-full bg-base-100 shadow lg:stats-horizontal"
+        aria-live="polite"
+        aria-atomic="true"
+      >
         {Object.entries(signalLabels).map(([color, label]) => (
-          <div className="stat" key={color}>
-            <dt>{label}</dt>
-            <dd>{clicks[color]}</dd>
+          <div className="stat min-w-0 flex-1" key={color}>
+            <dt className="stat-title whitespace-normal break-words">{label}</dt>
+            <dd className="stat-value text-2xl">{clicks[color]}</dd>
           </div>
         ))}
-        <div className="stat">
-          <dt>Усього</dt>
-          <dd>{totalClicks}</dd>
+        <div className="stat min-w-0 flex-1">
+          <dt className="stat-title whitespace-normal break-words">Усього</dt>
+          <dd className="stat-value text-2xl">{totalClicks}</dd>
         </div>
-        <div className="stat stat--signal">
-          <dt>Активний сигнал</dt>
-          <dd>{signalLabels[currentSignal]}</dd>
+        <div className="stat min-w-0 flex-1">
+          <dt className="stat-title whitespace-normal break-words">
+            Активний сигнал
+          </dt>
+          <dd className="stat-value whitespace-normal break-words text-xl">
+            {signalLabels[currentSignal]}
+          </dd>
         </div>
       </dl>
-      <p className="orientation-label">
-        Орієнтація:{" "}
-        {orientation === "vertical" ? "вертикальна" : "горизонтальна"}
-      </p>
-      <p>Режим: {isAutomatic ? "автоматичний" : "ручний"}</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <span className="badge badge-outline">
+          Орієнтація:{" "}
+          {orientation === "vertical" ? "вертикальна" : "горизонтальна"}
+        </span>
+        <span className="badge badge-outline">
+          Режим: {isAutomatic ? "автоматичний" : "ручний"}
+        </span>
+      </div>
     </div>
   );
 }

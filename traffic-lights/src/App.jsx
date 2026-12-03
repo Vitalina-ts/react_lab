@@ -1,5 +1,4 @@
 import { Route, Routes } from "react-router";
-import "./App.css";
 import AppLayout from "./components/AppLayout.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import TrafficLightPage from "./pages/TrafficLightPage.jsx";

@@ -15,10 +15,11 @@ const TrafficLights = ({
 }) => {
   return (
     <div
-      className="TrafficLights"
+      className={`flex items-center justify-center gap-4 rounded-3xl bg-neutral p-5 shadow-inner ${
+        orientation === "vertical" ? "flex-col" : "flex-row"
+      }`}
       role="group"
       aria-label="Вибір сигналу світлофора"
-      style={{ flexDirection: orientation === "vertical" ? "column" : "row" }}
     >
       {lights.map(({ color, ariaLabel }) => (
         <Light
