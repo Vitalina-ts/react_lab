@@ -3,14 +3,17 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
 import "./index.css";
 import App from "./App.jsx";
+import { AuthProvider } from "./auth/AuthProvider.jsx";
 import TrafficLightsProvider from "./context/TrafficLightsProvider.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <TrafficLightsProvider>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </TrafficLightsProvider>
+    <BrowserRouter>
+      <AuthProvider>
+        <TrafficLightsProvider>
+          <App />
+        </TrafficLightsProvider>
+      </AuthProvider>
+    </BrowserRouter>
   </StrictMode>,
 );

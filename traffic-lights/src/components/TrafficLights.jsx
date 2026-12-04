@@ -11,6 +11,7 @@ const TrafficLights = ({
   currentSignal,
   orientation,
   isAutomatic,
+  isReadOnly = false,
   onSelect,
 }) => {
   return (
@@ -28,7 +29,7 @@ const TrafficLights = ({
           isActive={currentSignal === color}
           ariaLabel={ariaLabel}
           onSelect={onSelect}
-          disabled={isAutomatic}
+          disabled={isAutomatic || isReadOnly}
         />
       ))}
     </div>
@@ -39,6 +40,7 @@ TrafficLights.propTypes = {
   currentSignal: PropTypes.oneOf(["red", "yellow", "green"]).isRequired,
   orientation: PropTypes.oneOf(["vertical", "horizontal"]).isRequired,
   isAutomatic: PropTypes.bool.isRequired,
+  isReadOnly: PropTypes.bool,
   onSelect: PropTypes.func.isRequired,
 };
 
