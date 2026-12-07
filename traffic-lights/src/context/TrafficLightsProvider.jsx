@@ -11,6 +11,7 @@ const phaseBySignal = { red: 0, yellow: 1, green: 2 };
 
 function TrafficLightsProvider({ children }) {
   const [phaseIndex, setPhaseIndex] = useState(0);
+  const [f1Signal, setF1Signal] = useState("stop");
   const [clicks, setClicks] = useState({ red: 0, yellow: 0, green: 0 });
   const [orientation, setOrientation] = useState("vertical");
   const [isAutomatic, setIsAutomatic] = useState(false);
@@ -22,7 +23,13 @@ function TrafficLightsProvider({ children }) {
   const saveInProgress = useRef(false);
 
   const currentSignal = cycle[phaseIndex];
+  const isF1Blocked = currentSignal === "green";
   const totalClicks = clicks.red + clicks.yellow + clicks.green;
+
+  // Скидаємо «Старт» одразу, щойно автомобільний сигнал стає зеленим.
+  if (isF1Blocked && f1Signal === "start") {
+    setF1Signal("stop");
+  }
 
   const loadTrafficLights = useCallback(async () => {
     try {
@@ -107,6 +114,26 @@ function TrafficLightsProvider({ children }) {
     return () => clearInterval(intervalId);
   }, [isAutomatic]);
 
+  useEffect(() => {
+    if (isF1Blocked) return;
+
+    const intervalId = setInterval(() => {
+      setF1Signal((previousSignal) =>
+        previousSignal === "stop" ? "start" : "stop",
+      );
+    }, 10000);
+
+    return () => clearInterval(intervalId);
+  }, [isF1Blocked]);
+
+  function toggleF1Signal() {
+    if (isF1Blocked) return;
+
+    setF1Signal((previousSignal) =>
+      previousSignal === "stop" ? "start" : "stop",
+    );
+  }
+
   function handleLightSelect(color) {
     if (isAutomatic) return;
 
@@ -137,6 +164,7 @@ function TrafficLightsProvider({ children }) {
       handleLightSelect, handleOrientationToggle, startAutomatic, stopAutomatic,
       serverTrafficLights, loadStatus, loadError, reloadTrafficLights,
       saveStatus, saveError, saveCurrentSignal,
+      f1Signal: isF1Blocked ? "stop" : f1Signal, isF1Blocked, toggleF1Signal,
     }}>
       {children}
     </TrafficLightsContext.Provider>

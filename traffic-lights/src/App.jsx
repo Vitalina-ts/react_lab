@@ -6,6 +6,7 @@ import TrafficLightPage from "./pages/TrafficLightPage.jsx";
 import StatsPage from "./pages/StatsPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import ControlPage from "./pages/ControlPage.jsx";
+import F1TrafficLightPage from "./pages/F1TrafficLightPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
         <Route path="/stats" element={<StatsPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route element={<RequireAuth />}>
+          <Route path="/f1-traffic-light" element={<F1TrafficLightPage />} />
           <Route path="/control" element={<ControlPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />

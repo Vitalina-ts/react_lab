@@ -62,6 +62,14 @@ function AppLayout() {
               >
                 Керування
               </NavLink>
+              <NavLink
+                to="/f1-traffic-light"
+                className={({ isActive }) =>
+                  isActive ? "btn btn-primary" : "btn btn-ghost"
+                }
+              >
+                Світлофор F1
+              </NavLink>
               <span className="badge badge-outline">{user.name}</span>
               <button
                 type="button"
